@@ -40,7 +40,7 @@ Since all heavy data is passed by reference--meaning that basic data types remai
 
 You do not have to, and should not push back any new properties, entities, states, or controllers onto the `SystemManager`. Any data changed using pointers will be saved automatically in the `SystemManager`. This makes sending back data to the `SystemManager` unnecessary. It only has to be pushed onto the current property's data vector to be saved. An important note: the data vectors are not passed by reference. Make sure that the data is pushed onto the vector through the property. 
 
-Do `property->changeData(<value>, location)` not `property->getData().at(location) == <value>` The latter will not save your changes.
+Do `property->changeData(<value>, location)` not `property->getData().at(location) == <value>` The latter will not save your changes. This is because the `property->getData()` returns a `vector<datatype>`, it does not return a pointer. Therefore, when the function ends, the data change will be terminated. The former goes into `vector<datatype>` in the specific property and changes it there. That is why it is saved.
 
 ### Deleting Data
 
