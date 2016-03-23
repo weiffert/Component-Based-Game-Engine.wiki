@@ -1,4 +1,15 @@
 # Editing
+
+## Creating your own game
+1. Download source files.
+2. Understand how the system works.
+3. Create necessary `.txt`, `.cpp`, and other necessary linked files.
+4. Edit source code for compatability.
+5. Compile
+6. Execute
+
+This is very simple in theory, but in practice, you must understand how the engine works. 
+
 ## Basic rules:
 This, being an open-source project, is fine to edit, and is designed to be. This game engine has multiple places to edit how it runs, most of those being in .txt files or `StateLoading`. There are multiple steps and rules to editing and adding code to the engine:
 1. Each system in the game engine must have an initialization file. This can be a `.txt`.
