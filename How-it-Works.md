@@ -20,6 +20,28 @@ The next portion of important game manipulation is runtime. The class `Game` has
 
 These are classes which have a control function; that is all they do. They make up how the actual game plays. They are not event handling, for that happens in the states. But, when they are called they do the task required; this job may be collision checking, game ai, animations, and any other function that would control an entity's behavior. They are the organs of the game. Not the heart but necessary.
 
-## Deleting Data
+## Data Manipulations
+
+### Receiving
+
+To determine what entities to use, controllers have to be able to get to the properties. This is where the beauty of the component based game engine design comes into play. Any data can be accessed with the game's `SystemManager` pointer. This class is a singleton. The same one is passed dynamically between all of the states. Therefore, every state has access to all of the data created when the `.txt` files where read. The best way to show how to get the data is shown in the following image.
+
+![Sequence Diagram](http://weiffert.com/Component-Based-Game-Engine/images/sequence-diagram.jpg)
+
+One important note is that the function arguments are not given.
+
+This process or portions of this process allow controllers and states to interact with entities. This diagram should help increase your understanding on how this engine works.
+
+### Editing Data
+
+Since all heavy data is passed by reference--meaning that basic data types remain statically held, not dynamic, and data like sprites, textures, etc are dynamically held--any change is made in the whole chain. The pointer to the data may be different, but the data is the same. The changes are continuous across the whole engine. As a good rule, when doing manipulations, try to keep the number of data hoops that are jumped through to get to the data at a minimum. Once the data is gotten, store it temporarily, and push it back. This will significantly help with runtime.
+
+### Sending Back Data
+
+You do not have to, and should not push back any new properties, entities, states, or controllers onto the `SystemManager`. Any data changed using pointers will be saved automatically in the `SystemManager`. This makes sending back data to the `SystemManager` unnecessary. It only has to be pushed onto the current property's data vector to be saved. An important note: the data vectors are not passed by reference. Make sure that the data is pushed onto the vector through the property. 
+
+Do `property->changeData(<value>, location)` not `property->getData().at(location) == <value>` The latter will not save your changes.
+
+### Deleting Data
 
 When the player ultimately finishes the game by losing or winning, there are two choices: play again or quit. If quit is chosen, all of the dynamic data has to be released. This is done through destructors in the managers. `SystemManager` deletes all of the entities, properties, controllers, and states. `AssetManager` deletes all of the images, textures, sounds, and others. This prevents memory leaks whether the player uses the quit button or a hard reset. When the destructor is called, the data is erased permanently until the next game initialization.
