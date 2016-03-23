@@ -36,7 +36,7 @@ This process or portions of this process allow controllers and states to interac
 
 Since all heavy data is passed by reference--meaning that basic data types remain statically held, not dynamic, and data like sprites, textures, etc are dynamically held--any change is made in the whole chain. The pointer to the data may be different, but the data is the same. The changes are continuous across the whole engine. As a good rule, when doing manipulations, try to keep the number of data hoops that are jumped through to get to the data at a minimum. Once the data is gotten, store it temporarily, and push it back. This will significantly help with runtime.
 
-### Sending Back Data
+### Returning Data
 
 You do not have to, and should not push back any new properties, entities, states, or controllers onto the `SystemManager`. Any data changed using pointers will be saved automatically in the `SystemManager`. This makes sending back data to the `SystemManager` unnecessary. It only has to be pushed onto the current property's data vector to be saved. An important note: the data vectors are not passed by reference. Make sure that the data is pushed onto the vector through the property. 
 
