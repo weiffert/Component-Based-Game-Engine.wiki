@@ -6,14 +6,6 @@ As said on the home page:
 
 A firm grasp on this central idea is crucial. Without, this game engine will be useless. The system set up allows for the transferring and editing of data ultimately. There are no temporary changes. Any edit to a property or entity will be permanent. Therefore, all systems in the game-anything held in the `SystemManager`-are initialized before the game will run. 
 
-## File Reading
-
-In order to do this on a dynamic level, that it would work for all types of games, a `.txt` file format will be read in by `StateLoading`. This is the default, or first, state of the game. All `.txt` files' file names are to be included in the file `file.txt` for finding the references in the project folder. The data is read in, in the proper format, and then the next state of the game will ensue.
-
-## Storage
-
-Thus, now every part of the game has been made. Systems are stored dynamically in the `SystemManager`. Game assets like images, sounds, and textures are held dynamically  in the `AssetManager`. The game now has all of the components necessary to run the game.
-
 ## Systems
 ### Entities
 
@@ -72,3 +64,11 @@ Do `property->changeData(<value>, location)` not `property->getData().at(locatio
 ### Deleting Data
 
 When the player ultimately finishes the game by losing or winning, there are two choices: play again or quit. If quit is chosen, all of the dynamic data has to be released. This is done through destructors in the managers. `SystemManager` deletes all of the entities, properties, controllers, and states. `AssetManager` deletes all of the images, textures, sounds, and others. This prevents memory leaks whether the player uses the quit button or a hard reset. When the destructor is called, the data is erased permanently until the next game initialization.
+
+## File Reading
+
+File reading allows the game engine to read in any game data through a `.txt` file. When in the proper format, it will be read in by `StateLoading` creating an entity, property, controller, or state. All `.txt` files' file names are to be included in the file `file.txt` for finding the references in the project folder. The data is read in, in the proper format, and then the next state of the game will ensue. Another specialized `.txt` file is `game.txt`. It sets the SFML window parameters and the name of the window.
+
+## Storage
+
+Thus, now every part of the game has been made. Systems are stored dynamically in the `SystemManager`. Game assets like images, sounds, and textures are held dynamically  in the `AssetManager`. The game now has all of the components necessary to run the game.
