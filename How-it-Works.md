@@ -19,7 +19,7 @@ Furthermore, properties can be cloned between entities. There can be multiple pr
 
 ### Controllers
 
-The next portion of important game manipulation is runtime. The class `Game` has a run-time loop which should not be edited. The states is where game specific event handling and processing occurs. These state call controllers.
+Controllers are the way the game actually plays. The class `Game` has a run-time loop which should not be edited. The states is where game specific event handling and processing occurs. More importantly, specific functionality is called from separate controllers' control function.
 
 These are classes which have a control function; that is all they do. They make up how the actual game plays. They are not event handling, for that happens in the states. But, when they are called they do the task required; this job may be collision checking, game ai, animations, and any other function that would control an entity's behavior. They are the organs of the game. Not the heart but necessary.
 
@@ -71,4 +71,4 @@ File reading allows the game engine to read in any game data through a `.txt` fi
 
 ## Storage
 
-Thus, now every part of the game has been made. Systems are stored dynamically in the `SystemManager`. Game assets like images, sounds, and textures are held dynamically  in the `AssetManager`. The game now has all of the components necessary to run the game.
+Systems are stored dynamically in the `SystemManager`. Game assets like images, sounds, and textures are held dynamically  in the `AssetManager`. The game now has all of the components necessary to run the game.
