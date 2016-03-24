@@ -14,21 +14,38 @@ In order to do this on a dynamic level, that it would work for all types of game
 
 Thus, now every part of the game has been made. Systems are stored dynamically in the `SystemManager`. Game assets like images, sounds, and textures are held dynamically  in the `AssetManager`. The game now has all of the components necessary to run the game.
 
-## Entities
+## Systems
+### Entities
 
 Entities are rather simple. They are a class for holding properties and an id for identifying what entity it is. It is just a container. With making properties with the type entity, refer to <https://github.com/weiffert/Component-Based-Game-Engine/wiki/Editing>.
 
-## Properties
+### Properties
 
 Properties are the defining characteristics of an entity. One of the cool features about them is that they can be applied to multiple entities. This allows the user to change one value and affect all of the entities with that value. Properties can be anything. Here is the list of currently supported properties: int, double, bool, char, float, string, Entity, Sprite, Texture, Sound, Image, CircleShape, ConvexShape, and RectangleShape. These can be customized to include any data type. See the this link: <https://github.com/weiffert/Component-Based-Game-Engine/wiki/Editing> for that, but it is good practice to only support the ones needed.
 
 Furthermore, properties can be cloned between entities. There can be multiple properties with the same name on different entities. Refer to <https://github.com/weiffert/Component-Based-Game-Engine/wiki/Editing> for how to do that. That is why searching for a property through the desired entity is necessary, otherwise the program could end up with an entirely different property than the one wanted.
 
-## Controllers
+### Controllers
 
 The next portion of important game manipulation is runtime. The class `Game` has a run-time loop which should not be edited. The states is where game specific event handling and processing occurs. These state call controllers.
 
 These are classes which have a control function; that is all they do. They make up how the actual game plays. They are not event handling, for that happens in the states. But, when they are called they do the task required; this job may be collision checking, game ai, animations, and any other function that would control an entity's behavior. They are the organs of the game. Not the heart but necessary.
+
+### States
+
+States are relatively simple. They contain the necessary entities, and have differing update loops between the purposes of each state. These inherit from `BaseState`, which is where state switching occurs. The states are stored in the `SystemManager` and the states are switched from the state vector in the `SystemManager`. This allows for seamless changing between states for they are already initialized and they return to where the user left off unless the entities in the state were used in another state. There is only one active state and this is defined in `Game`. It determines what update function to use chooses the entities to be displayed. There are currently five states: `StateLoading`, `StateMenu`, `StateStatic`, `StateLevel`, and `StateReInit`.
+
+`StateLoading` is always the first state to be created. This state makes everything necessary for running the game, including other states. It is never called again.
+
+`StateMenu` is a menu. 
+
+`StateStatic` shows static screens meaning that user input is not being polled.
+
+`StateLevel` is the actual game.
+
+`StateReInit` is a state that reinitializes entities and properties to their original loaded values. It is a reset state.
+
+There can be more than one of each state. This is not recommended for `StateLoading` and `StateReInit`, but necessary for `StateStatic`, `StateMenu`, and `StateLevel`. It is encouraged, but if possible, initialize as few states as possible.
 
 ## Data Manipulations
 
