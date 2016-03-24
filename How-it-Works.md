@@ -14,6 +14,16 @@ In order to do this on a dynamic level, that it would work for all types of game
 
 Thus, now every part of the game has been made. Systems are stored dynamically in the `SystemManager`. Game assets like images, sounds, and textures are held dynamically  in the `AssetManager`. The game now has all of the components necessary to run the game.
 
+## Entities
+
+Entities are rather simple. They are a class for holding properties and an id for identifying what entity it is. It is just a container. With making properties with the type entity, refer to <https://github.com/weiffert/Component-Based-Game-Engine/wiki/Editing>.
+
+## Properties
+
+Properties are the defining characteristics of an entity. One of the cool features about them is that they can be applied to multiple entities. This allows the user to change one value and affect all of the entities with that value. Properties can be anything. Here is the list of currently supported properties: int, double, bool, char, float, string, Entity, Sprite, Texture, Sound, Image, CircleShape, ConvexShape, and RectangleShape. These can be customized to include any data type. See the this link: <https://github.com/weiffert/Component-Based-Game-Engine/wiki/Editing> for that, but it is good practice to only support the ones needed.
+
+Furthermore, properties can be cloned between entities. There can be multiple properties with the same name on different entities. Refer to <https://github.com/weiffert/Component-Based-Game-Engine/wiki/Editing> for how to do that. That is why searching for a property through the desired entity is necessary, otherwise the program could end up with an entirely different property than the one wanted.
+
 ## Controllers
 
 The next portion of important game manipulation is runtime. The class `Game` has a run-time loop which should not be edited. The states is where game specific event handling and processing occurs. These state call controllers.
