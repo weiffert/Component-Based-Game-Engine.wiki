@@ -1,58 +1,121 @@
 # Editing
 
-## Creating your own game
-1. Download source files.
-2. Understand how the system works.
-3. Create necessary `.txt`, `.cpp`, and other necessary linked files.
-4. Edit source code for compatability.
-5. Compile
-6. Execute
+## General Guidelines
 
-This is very simple in theory, but in practice, you must understand how the engine works. 
+1. Edit only what you need to.
 
-## Basic rules:
-This, being an open-source project, is fine to edit, and is designed to be. This game engine has multiple places to edit how it runs, most of those being in .txt files or `StateLoading`. There are multiple steps and rules to editing and adding code to the engine:
-1. Each system in the game engine must have an initialization file. This can be a `.txt`.
-2. Every system in the game engine must have a unique id. C++ is case sensitive, so that helps with creating these.
-3. The `.txt` file must follow proper formatting.
-4. This initialization file name, _with .file-type_ must be in `file.txt`. 
-5. Functionality must be in the code.
-Those are the basics. 
+2. Remove unnecessary syntax.
 
-Edit properties: Create a new .txt with "property" (Without quotations) in the filename or open an existing one. Please be descriptive NO SPACES IN THE FILE NAME. Follow the format of:
+3. Follow standardized conventions.
 
-id ; 
+## Process
 
-type ; 
+### Systems
 
-value value ;
+For editing systems, everything occurs in `.txt` files. These are individualized files for each specific entity, property, and state. Controllers do not need one because it is just a class function. Everything else besides controllers used in the game is initialized in this method. Therefore, the `.txt` files are of utmost importance. Following syntax formatting and process creation is necessary.
 
-There should only be one line of values. If there is one, do "value ;" There should ALWAYS be a default value! If there are two or more, do "value value value ;" Have a space between values. Type should be the name of the data type EXACTLY! C++ is case-sensitive. ALWAYS check the source code that the data type is currently used in the if/else statements in StateLoading and StatePause. Also, check if data type switching is available for the data type. If the data is not a standard data type or string, give ids for values.
+---
 
-Edit entities: Create a new .txt with "entity" (Without quotations) in the filename or open an existing one. Please be descriptive NO SPACES IN THE FILE NAME. Follow the format of:
+Formatting
 
-id ; 
+Naming: There is a general format of systemNameIdName. For example, an entity with an id of Box (Ids should be capitalized, one word, with CamelCase) would be entityBox. It is a symple format.
 
-propertyId ; 
+Contents: There is a general format of contents too. It is:
 
-propertyId value value ;
+    id ;
 
-Entites can have multiple properties. Using just the propertyId links the entity to the property with the default values. If other values are included, the entity takes in a copy of the same property and changes the values accordingly.
+    contents ;
 
-Edit controllers: Two options: Edit an existing one or create a new controller. 1. open the .cpp and .h file for the controller or edit the .txt file for the id and required properties. Edit accordingly. 2. Just define a new .cpp and .h, write the constructor, destructor, and control function, and then link it to the proper game files. Then, create a new .txt file with "controller" in the name and no spaces. Follow the format of:
+The ';' act as a signal character. That is why there is the space between the last data word and the ';'. The program reads in the files as strings, so it looks for a lone ';' string. That tells it to move to the next line and do another process with the data.
 
-id ; 
+For specifics, Here are the specified formatting for each system.
 
-propertyId ; 
+Properties:
 
-propertyId ;
+    id ;
 
-PropertyId defines the properties that are required. Then, you can use the new controller.
+    type ;
 
-Edit states: States only have an id and an identification number. The only way to edit what is in a state is to change entity properties with the id of "state", for this is what defines what is in a state. Follow the format of:
+    value value ;
 
-id ; 
+There can be an unlimited number of values, but only one row.
 
-number ;
 
-This creates a new state. The number should be related to its position in game flow. For instance, level one goes before level two, but the main menu goes before all of that. There should only be one loading state! This will make duplicates of all of the entities, properties, controllers, and states everytime a new state is used! This tumbles the program into an INFINITE LOOP!!! Don't do it.
+Entities:
+
+    id ;
+
+    propertyId ;
+
+    propertyId value value ;
+
+There can be an unlimited amount of properties. Here I just used two in order to show the two options. The first propertyId is what is called linking. It links a property to the entity and uses the data put in the property initialization. It is also the method to how multiple entities use the same properties. The second is a cloning method. It takes the existing property and duplicates it, clears the data and pushes back the new data.
+
+
+States:
+
+    id ;
+
+    idNumber ;
+
+This is all that is included in the states. The way to change what a state has in it is to change a state flag property. It flags which states to be included in for each entity. The idNumber is a number which corresponds with game flow. It makes state transversing easier. The id is helpful when moving out of game flow.
+
+---
+
+Process Creation
+
+To explain how this method works, here is an example: I want to make a box. To do this, I am going to make an entity for the box. Here is the basic file:
+
+    entityBox.txt
+
+    Box ;
+
+There are no properties associated with it, but of course, this is not a box yet. It needs a height, width, and depth. So, I have two options: inline or separate file. If I do inline, a basic file will have to be created for the property, since the type is not included in the inline format. If I do a separate `.txt` file for the property, there is no need for the basic file refered in the inline format. The separate `.txt` file becomes that basic file. I have decided to use the separate file format. Here is my height property file:
+
+    propertyHeight.txt
+
+    Height ;
+
+    int ;
+
+    5 ;
+
+This box now has a height of 5 units. If I did this for the others, All I would have to do is copy "Width" and "Depth" for "Height" and change the value after `int ;`.
+
+Then, in `entityBox.txt`, I would do this to give the box that property:
+
+    entityBox.txt
+
+    Box ;
+
+    Height;
+
+If I chose to use the inline format, this is how the basic file would look:
+
+    propertyHeight.txt
+
+    Height ;
+
+    int ;
+
+    0 ;
+
+Then, in `entityBox.txt`, I would do this:
+
+    entityBox.txt
+
+    Box ;
+
+    Height 5 ;
+
+Here is the beauty of this system. There is another method to approach this problem. Instead of three separate properties for height, width, and depth, one property called dimensions could be used for all three. Here is what its property file would look like:
+
+    propertyDimensions.txt
+
+    Dimensions ;
+
+    int ;
+
+    5 4 3;
+
+Another thing is that `5 4 3` can be in the order of height, width, and depth; width, height, and depth; or height, depth, and width. The meaning is determined by the user. That is how to use the system in a basic understanding. A more complicated version is entities as properties, but it is the same idea. I think you can figure out how to do it: just change the type, decide what to include, and link the properties. The same process, but on a higher level.
