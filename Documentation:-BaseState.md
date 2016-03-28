@@ -23,3 +23,4 @@ void setMaterial(vector<Entity *>)                  Sets the materials in a stat
 Protected Member Functions:
 void changeState(BaseState *);                      Changes the state.
 void changeState(BaseState *, std::string);         Changes the state.
+void changeState(BaseState *, int);                 Changes the state.
