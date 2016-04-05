@@ -22,6 +22,10 @@ StateLoading is called from Game using a BaseState pointer. The specific update 
 
 `vector<string> substrings` - Holds sorting substrings.
 
+`vector<Property *> entityProperties` - Holds properties which have entity dependencies.
+
+`vector<vector<string>> entityPropertiesData` - Holds data in a individualized vectors for properties which have entity dependencies.
+
 ## Member Functions
 
 ### Inherited
