@@ -34,6 +34,10 @@ StateLevel is called from Game using a BaseState pointer. The specific update an
 
 `void setMaterial(vector<Entity *>)` - Sets the materials in a state.
 
+`int conversionInt(string)` - Changes a string to an int.
+
+`float conversionFloat(string)` - Changes a string to a float.
+
 ### Public
 
 `StateLevel(SystemManager *, AssetManager *)` - Constructor
