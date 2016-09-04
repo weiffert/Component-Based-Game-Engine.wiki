@@ -24,8 +24,6 @@
 
 [BaseState](https://github.com/weiffert/Component-Based-Game-Engine/wiki/Documentation:-BaseState) - A state pointer base.
 
-[BaseController](https://github.com/weiffert/Component-Based-Game-Engine/wiki/Documentation:-BaseController) - A controller pointer base.
-
 ## States
 
 [StateLoading](https://github.com/weiffert/Component-Based-Game-Engine/wiki/Documentation:-StateLoading) - Initializes all systems.
