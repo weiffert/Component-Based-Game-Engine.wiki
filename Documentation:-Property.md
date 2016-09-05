@@ -26,23 +26,29 @@ Properties are defined and held by pointer handles in the SystemManager. This is
 
 `vector<string> dataString` - Holds strings.
 
-`vector<Image *> dataImage` - Holds Image pointers.
+`vector<sf::Image *> dataImage` - Holds Image pointers.
 
-`vector<Texture *> dataTexture` - Holds Texture pointers.
+`vector<sf::Texture *> dataTexture` - Holds Texture pointers.
 
-`vector<Sprite *> dataSprite` - Holds Sprite pointers.
+`vector<sf::Sprite *> dataSprite` - Holds Sprite pointers.
 
-`vector<CircleShape *> dataCircleShape` - Holds Circle Shape pointers.
+`vector<sf::CircleShape *> dataCircleShape` - Holds Circle Shape pointers.
 
-`vector<ConvexShape *> dataConvexShape` - Holds Convex Shape pointers.
+`vector<sf::ConvexShape *> dataConvexShape` - Holds Convex Shape pointers.
 
-`vector<RectangleShape *> dataRectangleShape` - Holds Rectangle pointers.
+`vector<sf::RectangleShape *> dataRectangleShape` - Holds Rectangle pointers.
 
-`vector<Text *> dataText` - Holds Text pointers.
+`vector<sf::Text *> dataText` - Holds Text pointers.
 
 `vector<Entity *> dataEntity` - Holds Entity pointers.
 
-`vector<Sound *> dataSound` - Holds Sound pointers.
+`vector<sf::Sound *> dataSound` - Holds Sound pointers.
+
+`vector<sf::SoundBuffer *> dataSound` - Holds Sound Buffer pointers.
+
+`vector<sf::Color *> dataColor` - Holds Color pointers.
+
+`vector<sf::Vertex *> dataLine` - Holds vertex pointers.
 
 ## Member Functions
 
@@ -58,39 +64,47 @@ Properties are defined and held by pointer handles in the SystemManager. This is
 
 `void setId(std::string)` - Sets the id.
 
-`vector<int> getDataInt()` - Holds integers.
+`vector<int> getDataInt()` - Returns the int vector.
 
-`vector<double> getDataDouble()` - Holds doubles.
+`vector<double> getDataDouble()` - Returns the double vector.
 
-`vector<float> getDataFloat()` - Holds floats.
+`vector<float> getDataFloat()` - Returns the float vector.
 
-`vector<char> getDataChar()` - Holds characters.
+`vector<char> getDataChar()` - Returns the character vector.
 
-`vector<bool> getDataBool()` - Holds bools.
+`vector<bool> getDataBool()` - Returns the bool vector.
 
-`vector<string> getDataString()` - Holds strings.
+`vector<string> getDataString()` - Returns the string vector.
 
-`vector<Image *> getDataImage()` - Holds Image pointers.
+`vector<sf::Image *> getDataImage()` - Returns the Image vector.
 
-`vector<Texture *> getDataTexture()` - Holds Texture pointers.
+`vector<sf::Texture *> getDataTexture()` - Returns the Texture vector.
 
-`vector<Sprite *> getDataSprite()` - Holds Sprite pointers.
+`vector<sf::Sprite *> getDataSprite()` - Returns the Sprite vector.
 
-`vector<CircleShape *> getDataCircleShape()` - Holds Circle Shape pointers.
+`vector<sf::CircleShape *> getDataCircleShape()` - Returns the Circle Shape vector.
 
-`vector<ConvexShape *> getDataConvexShape()` - Holds Convex Shape pointers.
+`vector<sf::ConvexShape *> getDataConvexShape()` - Returns the Convex Shape vector.
 
-`vector<RectangleShape *> getDataRectangleShape()` - Holds Rectangle pointers.
+`vector<sf::RectangleShape *> getDataRectangleShape()` - Returns the Rectangle Shape vector.
 
-`vector<Text *> getDataText()` - Holds Text pointers.
+`vector<sf::Text *> getDataText()` - Returns the Text vector.
 
-`vector<Entity *> getDataEntity()` - Holds Entity pointers.
+`vector<Entity *> getDataEntity()` - Returns the Entity vector.
 
-`vector<Sound *> getDataSound()` - Holds Sound pointers.
+`vector<sf::Sound *> getDataSound()` - Returns the Sound vector.
+
+`vector<sf::SoundBuffer *> getDataSoundBuffer()` - Returns the Sound Buffer vector.
+
+`vector<sf::Color *> getDataColor()` - Returns the Color vector.
+
+`vector<sf::Vertex *> getDataLine()` - Returns the Vertex vector.
 
 `void deleteData()` - Deletes all of the data in the data vector.
 
 `void deleteDataPosition(int)` - Deletes the data at a specific position on the data vector.
+
+`void deleteDataPosition(string)` - Deletes the data at a specific id on the data vector. Only works for Entities.
 
 `void addData(T*)` - Adds data in the form of a pointer. Implementation is in separate typed functions.
 
