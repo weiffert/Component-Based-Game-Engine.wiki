@@ -16,6 +16,14 @@ StateLevel is called from Game using a BaseState pointer. The specific update an
 
 `int number` - Holds the number for the state.
 
+`SystemManager *systemManager` - Points to the SystemManager for taking and storing data.
+
+`AssetManager *assetManager`- Points to the AssetManager for taking and storing data.
+
+### Private
+
+sf::Vector2i centerCoordinates - unsure about purpose.
+
 ## Member Functions
 
 ### Inherited
@@ -38,8 +46,12 @@ StateLevel is called from Game using a BaseState pointer. The specific update an
 
 `float conversionFloat(string)` - Changes a string to a float.
 
+`float conversionDouble(string)` - Changes a string to a double.
+
 ### Public
 
-`StateLevel(SystemManager *, AssetManager *)` - Constructor
+`StateLevel()` - Default Constructor.
+
+`StateLevel(SystemManager *, AssetManager *)` - Constructor that stores the SystemManager and AssetManager.
 
 `~StateLevel()` - Destructor
