@@ -16,6 +16,16 @@ StateMenu is called from Game using a BaseState pointer. The specific update and
 
 `int number` - Holds the number for the state.
 
+`SystemManager *systemManager` - Points to the SystemManager for taking and storing data.
+
+`AssetManager *assetManager`- Points to the AssetManager for taking and storing data.
+
+### Private
+
+`sf::Mouse mouse` - A mouse. Unsure of Purpose.
+
+`sf::Vector2i centerCoordinates` - Unsure of purpose.
+
 ## Member Functions
 
 ### Inherited
@@ -38,7 +48,11 @@ StateMenu is called from Game using a BaseState pointer. The specific update and
 
 `float conversionFloat(string)` - Changes a string to a float.
 
+`float conversionDouble(string)` - Changes a string to a double.
+
 ### Public
+
+`StateMenu()` - Default constructor.
 
 `StateMenu(SystemManager *, AssetManager *)` - Constructor
 
