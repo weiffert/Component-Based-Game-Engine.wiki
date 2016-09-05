@@ -16,6 +16,10 @@ StateStatic is called from Game using a BaseState pointer. The specific update a
 
 `int number` - Holds the number for the state.
 
+`SystemManager *systemManager` - Points to the SystemManager for taking and storing data.
+
+`AssetManager *assetManager` - Points to the AssetManager for taking and storing data.
+
 ## Member Functions
 
 ### Inherited
@@ -38,7 +42,11 @@ StateStatic is called from Game using a BaseState pointer. The specific update a
 
 `float conversionFloat(string)` - Changes a string to a float.
 
+`float conversionDouble(string)` - Changes a string to a double.
+
 ### Public
+
+`StateStatic()` - Default constructor
 
 `StateStatic(SystemManager *, AssetManager *)` - Constructor
 
