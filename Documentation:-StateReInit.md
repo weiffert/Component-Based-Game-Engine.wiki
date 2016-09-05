@@ -16,11 +16,19 @@ StateReInit is called from Game using a BaseState pointer. The specific update a
 
 `int number` - Holds the number for the state.
 
+`SystemManager *systemManager` - Points to the SystemManager for taking and storing data.
+
+`AssetManager *assetManager` - Points to the AssetManager for taking and storing data.
+
 ### Private
 
 `vector<string> filenames` - Holds filenames.
 
 `vector<string> substrings` - Holds sorting substrings.
+
+`vector<Property *> entityProperties` - Holds properties that are an entity for initialization after entities have been created.
+
+`vector<vector<string>> entityPropertiesData` - Hold the data for entity properties.
 
 ## Member Functions
 
@@ -45,6 +53,8 @@ StateReInit is called from Game using a BaseState pointer. The specific update a
 `float conversionFloat(string)` - Changes a string to a float.
 
 ### Public
+
+`StateReInit()` - Default constructor
 
 `StateReInit(SystemManager *, AssetManager *)` - Constructor
 
