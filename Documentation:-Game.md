@@ -18,8 +18,6 @@ Created in main(). Main then runs run(). Run returns an exitCode.
 
 `AssetManager *assetManager` - Holds the assetManager for the game.
 
-`string gameName`- Holds the game name.
-
 `sf::vector2i windowResolution` - Stores the resolution of the game window.
 
 `string gameName` - Stores the game windows name.
@@ -29,6 +27,8 @@ Created in main(). Main then runs run(). Run returns an exitCode.
 ## Member Functions
 
 ### Public
+
+`Game()` - Default constructor.
 
 `Game(int, int, string)` - Constructor. Initializes the resolution height, resolution width, and window name
 
