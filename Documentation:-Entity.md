@@ -18,8 +18,6 @@ Also, entities are referenced by the states they are used in. These references a
 
 `vector<Property *> component` - Holds the properties in a vector using polymorphism.
 
-`vector<BaseController *> controller` - Holds the controllers in a vector using polymorphism.
-
 ## Member Functions
 
 ### Public
@@ -32,18 +30,12 @@ Also, entities are referenced by the states they are used in. These references a
 
 `string setId()` - Sets the id for the Entity.
 
-`void add(Property *)` - Adds a component to the vector of BaseComponent references.
+`void add(Property *)` - Adds a component to the vector of Property references.
 
-`void add(BaseController *)` - Adds a controller to the vector of BaseController references.
-
-`void remove(Property *)` - Removes a component from the vector of BaseComponent references.
-
-`void remove(BaseController *)` - Removes a controller from the vector of BaseController references.
+`void remove(Property *)` - Removes a component from the vector of Property references.
 
 `bool hasComponent(string)` - Returns a boolean value if Entity has the component.
 
-`bool hasController(string)` - Returns a boolean value if Entity has the controller.
+`Property* getComponent(string)` - Returns a component from the vector of Properties.
 
-`Property* getComponent(string)` - Returns a component from the vector of BaseComponents
-
-`BaseController* getController(string)` - Returns a property from the vector of components.
+`void deleteComponent(string)` - Deletes the Property out of the vector of Properties.
