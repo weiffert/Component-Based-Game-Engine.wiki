@@ -16,6 +16,10 @@ StateLoading is called from Game using a BaseState pointer. The specific update 
 
 `int number` - Holds the number for the state.
 
+`SystemManager *systemManager` - Points to the SystemManager for taking and storing data.
+
+`AssetManager *assetManager`- Points to the AssetManager for taking and storing data.
+
 ### Private
 
 `vector<string> filenames` - Holds filenames.
@@ -48,7 +52,11 @@ StateLoading is called from Game using a BaseState pointer. The specific update 
 
 `float conversionFloat(string)` - Changes a string to a float.
 
+`float conversionDouble(string)` - Changes a string to a double.
+
 ### Public
+
+`StateLoading()` - Default Constructor.
 
 `StateLoading(SystemManager *, AssetManager *)` - Constructor
 
@@ -59,3 +67,7 @@ StateLoading is called from Game using a BaseState pointer. The specific update 
 `string fileDeterminer()` - Determines the correct file to parse for data.
 
 `void substringSorter()` - Sorts the substrings into order.
+
+`void initializeController(args)` - Delete this function.
+
+`void initializeState(BaseState *, string, int)` - initializes the state. 
